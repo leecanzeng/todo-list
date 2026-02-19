@@ -44,11 +44,13 @@ defineExpose({
       </el-button>
     </div>
 
-    <div class="flex items-center gap-2">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
       <span class="text-sm text-slate-600">分类标签</span>
-      <el-select v-model="selectedTag" class="w-36" size="small">
-        <el-option v-for="tag in TODO_TAGS" :key="tag" :label="tag" :value="tag" />
-      </el-select>
+      <el-radio-group v-model="selectedTag" size="small">
+        <el-radio-button v-for="tag in TODO_TAGS" :key="tag" :value="tag">
+          {{ tag }}
+        </el-radio-button>
+      </el-radio-group>
     </div>
   </div>
 </template>
